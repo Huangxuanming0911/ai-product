@@ -14,6 +14,7 @@
 | WeChat Bot | 将消息接入、指令路由、上下文与大模型回复连接成可运行的交互链路 | [查看](https://www.hxm-lab.cn/work/wechat-bot/) |
 | Black Flow Companion | 将游戏地图截图转换为图结构，并结合路线约束与奖励实测提供只读决策辅助 | [查看](https://www.hxm-lab.cn/work/black-flow-companion/) |
 | Texas Hold'em Poker AI | 实现可交互的人机对战、对手建模与策略训练流程 | [查看](https://www.hxm-lab.cn/work/poker-ai/) |
+| 明番 · 麻将算番工具 | 在微信中完成快捷录牌、即时待牌、三套独立计分与本地复核 | [查看](https://www.hxm-lab.cn/work/mingfan-mahjong/) |
 
 ## 项目说明
 

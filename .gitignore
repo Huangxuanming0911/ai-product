@@ -6,3 +6,4 @@ out.zip
 *.log
 .env*
 !.env.example
+.impeccable/

@@ -33,6 +33,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { getWork, works } from "../../data/portfolio";
 import { withSiteBasePath } from "../../utils/site-path";
+import { MahjongCase } from "../components/mahjong-case";
 
 export const dynamicParams = false;
 
@@ -75,6 +76,10 @@ export default async function WorkPage({ params }: WorkPageProps) {
   }
 
   const otherWorks = works.filter((item) => item.slug !== work.slug).slice(0, 3);
+
+  if (work.slug === "mingfan-mahjong") {
+    return <MahjongCase work={work} />;
+  }
 
   if (work.slug === "beergame-dqn") {
     return <BeerGameCase otherWorks={otherWorks} work={work} />;

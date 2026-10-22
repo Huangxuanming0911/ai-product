@@ -79,23 +79,29 @@ export default function Home() {
         <div className="sectionIntro">
           <h2>Selected Work</h2>
           <p>
-            几个近期项目，覆盖内容工具、复杂系统决策、视觉识别、游戏 AI 和微信 Agent。
+            几个近期项目，覆盖内容工具、复杂系统决策、视觉识别、游戏 AI 和微信工具。
           </p>
         </div>
         <div className="workGrid">
           {works.map((work, index) => (
             <Link
-              className={`workCard workCard${index + 1}`}
+              className={`workCard workCard${index + 1}${work.slug === "mingfan-mahjong" ? " mahjongWorkCard" : ""}`}
               href={`/work/${work.slug}/`}
               key={work.slug}
             >
               <figure className="workCover">
-                <Image
+                {work.slug === "mingfan-mahjong" ? (
+                  <div className="mahjongWorkPreview">
+                    <Image src={withSiteBasePath("/images/mingfan/home.png")} alt="明番三套规则首页" width={468} height={1014} />
+                    <Image src={withSiteBasePath("/images/mingfan/riichi.png")} alt="明番日麻牌面录入与自动整理" width={468} height={1014} />
+                    <Image src={withSiteBasePath("/images/mingfan/mcr-result.png")} alt="明番计分明细与四家付款" width={468} height={1014} />
+                  </div>
+                ) : <Image
                   src={withSiteBasePath(workCovers[work.slug].src)}
                   alt={workCovers[work.slug].alt}
                   width={1200}
                   height={760}
-                />
+                />}
               </figure>
               <div className="workMeta">
                 <span>{work.label}</span>
