@@ -245,11 +245,16 @@ export const works: Work[] = [
       "AI 策略：advanced_ai.py 根据胜率、位置、SPR、pot odds 和 fold equity 选择 fold / call / raise / all-in",
       "训练流程：train.py 使用 CMA-ES 和 self-play opponent pool 训练参数",
       "Web 入口：server.py 用 Flask session 包装同步游戏引擎，static/ 提供中英文牌桌界面",
-      "当前展示方式：用截图证明可交互版本已经跑通，在线试玩后续再上服务器"
+      "网页体验版支持虚拟筹码对战，AI 根据公开牌和自身手牌抽样估算胜率。"
     ],
     nextStep:
       "继续补充典型牌局复盘和训练曲线，把 AI 在关键行动点的判断过程讲得更直观。",
     links: [
+      {
+        label: "人机对战",
+        href: "/play/poker/",
+        kind: "demo"
+      },
       {
         label: "GitHub 仓库",
         href: "https://github.com/Huangxuanming0911/poker",
@@ -257,9 +262,9 @@ export const works: Work[] = [
       }
     ],
     quickStart: [
-      "激活 Python 虚拟环境",
-      "运行 python server.py",
-      "打开 http://localhost:5000 与 AI 进行 Heads-up 对局"
+      "进入人机对战，双方各有 1,000 枚虚拟筹码。",
+      "选择跟注或过牌，也可以拖动滑杆设定加注目标，再确认加注。",
+      "展开本手记录查看行动顺序，结算后可继续下一手。"
     ]
   },
   {
@@ -268,7 +273,7 @@ export const works: Work[] = [
     label: "Offline WeChat Mini Program",
     summary: "把录牌、待牌提示、计分明细与四家付款放进一条操作路径，分别支持国标、日麻和川麻。",
     role: "产品设计、规则建模、原生小程序交互、测试与发布准备",
-    status: "三板块发布候选 · 备案办理中",
+    status: "日麻网页体验版 · 微信小程序发布候选",
     tags: ["WeChat Mini Program", "TypeScript", "Rule Engine", "Offline First"],
     overview: "一个无需登录的一手牌离线计分工具。用户选择规则，点选真实牌面；程序自动整理，差一张时显示待牌，选定和牌张后直接更新计分与付款。",
     why: "麻将计分难在规则差异、牌型组合和付款口径。这个项目把复杂判断转成可操作、可解释的移动端反馈，让用户看懂这手牌为什么成立、分数来自哪里、每家付多少。",
@@ -289,9 +294,9 @@ export const works: Work[] = [
     ],
     nextStep: "先处理实际使用反馈与规则证据，继续优化录牌和解释；逐步完善自定义规则，不把部分地方条款适配包装成完整玩法。完成备案与发布流程后再提供正式使用入口。",
     quickStart: [
-      "TypeScript 编写独立规则适配，使用 WXML / WXSS 实现微信原生录牌界面",
-      "esbuild 分别生成完整开发包、模拟投稿包和三板块发布候选，保留版本与历史隔离",
-      "Vitest 重跑牌例与付款校验，微信开发者工具核对交互；源码在私有 GitHub 仓库维护"
+      "打开示例牌，选 5 条或 8 条和牌。",
+      "切换自摸和荣和，对照役种、番符与付款变化。",
+      "清空手牌后可自行录入，最后选择和牌张。"
     ]
   }
 ];

@@ -1030,8 +1030,9 @@ function PokerCase({
             在牌力、位置、赔率和对手行为之间做取舍。
           </p>
           <div className="pokerActions">
+            <Link className="button primary" href="/play/poker/">人机对战<ArrowRight size={18} weight="bold" /></Link>
             <a
-              className="button primary"
+              className="button secondary"
               href="https://github.com/Huangxuanming0911/poker"
               target="_blank"
               rel="noreferrer"
@@ -1039,11 +1040,8 @@ function PokerCase({
               GitHub
               <ArrowRight size={18} weight="bold" />
             </a>
-            <a className="button secondary" href="#poker-system">
-              查看系统
-              <ArrowRight size={18} weight="bold" />
-            </a>
           </div>
+          <p className="pokerIntro">在线版采用浏览器端双人引擎和胜率抽样策略。下文介绍 Python 原版的对手建模与训练。</p>
         </div>
         <div className="pokerTableVisual" aria-label="德州扑克 AI 对战示意">
           <div className="pokerOpponent">AI stack 4820</div>
@@ -1142,11 +1140,11 @@ function PokerCase({
 
       <section className="pokerSection pokerRunbook">
         <div>
-          <h2>运行方式</h2>
+          <h2>运行 Python 原版</h2>
           <p>本地启动后可以直接在浏览器里进行玩家 vs AI 对局，适合复现一手牌的完整流程。</p>
         </div>
         <pre>
-          <code>{`cd C:\\homework\\poker_github_repo
+          <code>{`cd poker
 .\\.venv\\Scripts\\activate
 python server.py
 

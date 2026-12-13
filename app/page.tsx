@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { practices, profile, works } from "./data/portfolio";
 import { withSiteBasePath } from "./utils/site-path";
+import { Studio } from "./studio/studio";
 
 const workCovers: Record<string, { src: string; alt: string }> = {
   "seeding-copilot": {
@@ -35,56 +36,19 @@ const workCovers: Record<string, { src: string; alt: string }> = {
 export default function Home() {
   return (
     <main>
-      <nav className="nav">
-        <a className="brand" href="#top" aria-label="回到首页">
-          {profile.nameEn}
-        </a>
-        <div className="navLinks" aria-label="主导航">
-          <a href="#work">Work</a>
-          <a href="#practice">Practice</a>
-          <a href="#about">About</a>
-        </div>
-      </nav>
-
-      <section id="top" className="hero">
-        <div className="heroCopy">
-          <h1>{profile.name}</h1>
-          <p className="heroNameEn">{profile.nameEn}</p>
-          <p className="heroTitle">{profile.title}</p>
-          <p className="lead">{profile.summary}</p>
-          <div className="heroActions">
-            <a className="button primary" href="#work">
-              查看作品
-              <ArrowRight size={18} weight="bold" />
-            </a>
-            <a className="button secondary" href="#about">
-              联系方式
-              <ArrowRight size={18} weight="bold" />
-            </a>
-          </div>
-        </div>
-        <div className="heroVisual">
-          <Image
-            src={withSiteBasePath("/images/hero-workbench.png")}
-            alt="AI 产品与系统原型工作台"
-            width={1400}
-            height={875}
-            priority
-          />
-          <p>Ideas become clearer when they can be opened, tested and questioned.</p>
-        </div>
-      </section>
+      <Studio name={profile.name} english={profile.nameEn} resume={profile.resumeHref} />
 
       <section id="work" className="section workSection">
         <div className="sectionIntro">
           <h2>Selected Work</h2>
           <p>
-            几个近期项目，覆盖内容工具、复杂系统决策、视觉识别、游戏 AI 和微信工具。
+            六个项目，涵盖内容创作、策略分析、视觉识别和日常工具。
           </p>
         </div>
         <div className="workGrid">
           {works.map((work, index) => (
             <Link
+              prefetch={false}
               className={`workCard workCard${index + 1}${work.slug === "mingfan-mahjong" ? " mahjongWorkCard" : ""}`}
               href={`/work/${work.slug}/`}
               key={work.slug}

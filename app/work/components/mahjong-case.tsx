@@ -28,9 +28,9 @@ export function MahjongCase({work}: {work: Work}) {
           <h1>明番<span>麻将算番工具</span></h1>
           <p className="lead">把牌摆进去，<br />把分数看明白。</p>
           <p>从“这手能不能和”到“每家付多少”，把规则判断放进一次连续的录牌体验。选择国标、日麻或川麻，点选牌面，结果随输入更新。</p>
-          <p className="mahjongReleaseStatus">{work.status}，尚未正式公开上线。</p>
+          <p className="mahjongReleaseStatus">网页版可试算日麻门清牌。以下三种规则的截图来自微信小程序候选版。</p>
           <div className="heroActions">
-            <a className="button primary" href="#experience">查看功能效果<ArrowRight size={18} weight="bold" /></a>
+            <Link className="button primary" href="/play/mingfan/">在线算番<ArrowRight size={18} weight="bold" /></Link>
             <a className="button secondary" href="#implementation">实现说明<ArrowRight size={18} /></a>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function MahjongCase({work}: {work: Work}) {
       </section>
 
       <section id="implementation" className="mahjongSection mahjongAccess">
-        <div><h2>实现与交付方式。</h2><p>使用 TypeScript、微信原生界面与独立计分模块实现。源码、构建脚本、测试和规则证据在私有 GitHub 仓库维护；当前公开展示产品效果与实现说明。正式使用入口将在备案与发布流程完成后补充。</p><Link className="button primary" href="/#about">联系了解项目<ArrowRight size={18} /></Link></div>
+        <div><h2>实现与交付方式。</h2><p>小程序采用 TypeScript、微信原生界面与独立计分模块。网页体验使用开源日麻引擎，支持录牌、听牌与和牌计分，计算在本机完成。</p><Link className="button primary" href="/play/mingfan/">试算一手牌<ArrowRight size={18} /></Link></div>
         <ol>{work.quickStart?.map(step => <li key={step}>{step}</li>)}</ol>
       </section>
       <Link className="backLink mahjongBack" href="/#work"><ArrowLeft size={18} weight="bold" />返回全部作品</Link>
