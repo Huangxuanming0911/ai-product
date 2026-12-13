@@ -1,5 +1,5 @@
 .playLab {background:#f6f7f2;color:#183730;padding:0 max(16px,calc((100% - 860px)/2));font-variant-numeric:tabular-nums}
-.playLab :is(header,nav,.dealInfo,footer,.options,.tiles,.scoring,.options label),.playLab a,.playLab button{display:flex;align-items:center;gap:8px}
+.playLab :is(header,nav,.dealInfo,footer,.options,.scoring,.options label),.playLab a,.playLab button{display:flex;align-items:center;gap:8px}
 .playLab :is(nav,header,.dealInfo,footer){justify-content:space-between}
 .playLab nav {height:62px;font-weight:750;border-bottom:1px solid #d4ded6}
 .playLab header{margin:24px 0}
@@ -11,36 +11,109 @@
 .playLab button:disabled{opacity:.45;cursor:default}
 .playLab button:enabled:hover,.playLab button[aria-pressed=true]{background:#165d49;color:white}
 .playLab input{accent-color:#1a7558}
-.options,.scoring {flex-wrap:wrap}
-.options {font-size:14px;justify-content:space-between}
-.options div{display:flex}
-.playLab select{padding:0 4px}
-.rack {border-radius:8px;background:#134e41;color:#fffefa;margin:15px 0;padding:16px}
-.rack .dealInfo strong{margin-right:auto}
-.rack .dealInfo button,.scoring button{background:#ffffff12;padding:0 8px;border:0}
-.playLab .tiles{gap:6px;margin:10px 0;justify-content:center}
-.playLab .tiles button{padding:0;flex:0 1 60px;height:56px;min-width:0;background:#fffdf6;color:#1b3931;box-shadow:0 3px #c7c6b5;font-size:19px}
-.tiles button.m{color:#ad3525}
-.tiles button.p{color:#175894}
-.tiles button.s{color:#126947}
-.playLab .chosen{min-height:60px;flex-wrap:wrap}
-.playLab .chosen button{flex:0 0 6%;font-size:16px}
-.chosen button:nth-child(14){outline:3px solid #ffb658}
-.scoring{min-height:54px;border-top:1px solid #ffffff40;padding-top:10px;font-size:15px}
-.scoring strong{color:#ffe19f;font-size:20px}
-.scoring span:last-child{margin-left:auto}
-.fanLab>p{margin-top:24px}
-@media(max-width:700px){
-.playLab .tiles{gap:4px}
-.playLab .tiles button{font-size:15px;writing-mode:vertical-rl;text-orientation:upright;height:46px}
-.playLab .chosen button{flex-basis:12%;writing-mode:vertical-rl}
-.playLab .chosen{min-height:100px}
-.playLab .scoring span{margin:0;width:100%}
-
-.playLab .options{justify-content:flex-start;gap:10px}
-.playLab header{margin:16px 0}
-
-.rack{padding:12px}
-.playLab .dealInfo{font-size:14px;gap:4px}
-.playLab .dealInfo button{font-size:13px;padding:0 6px}
+.fanLab {
+  --paper:#edf4ef;
+  --ink:#145b44;
+  --tile:46px;
+  --gap:5px;
 }
+.fanLab .options {font-size:14px;gap:20px;flex-wrap:wrap}
+.options div {display:flex;margin-left:auto}
+.options div button:first-child {border-radius:6px 0 0 6px}
+.options div button:last-child {border-radius:0 6px 6px 0}
+.options input {width:17px;height:17px;margin:0}
+.options select {padding:0 8px}
+.fanLab .rack,.fanLab .scoring {background:var(--paper);border-radius:8px;padding:14px 18px;color:#172f27}
+.fanLab .rack {margin:16px 0}
+.rack .dealInfo strong {margin-right:auto}
+.rack .dealInfo button {background:transparent;color:var(--ink);padding:0 9px;border:0;min-height:36px}
+.fanLab .specials,.fanLab .specials>div,.fanLab .scoring {
+  display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap
+}
+.fanLab .chosen {
+  display:grid;
+  grid-template-columns:repeat(13,minmax(0,1fr));
+  gap:8px var(--gap);
+  padding:10px 0 15px;
+  border-bottom:1px solid #ccddd4;
+}
+.fanLab .mjTile,.fanLab .addTile {
+  display:grid;
+  place-items:center;
+  width:var(--tile);
+  min-width:0;
+  min-height:0;
+  aspect-ratio:8/11;
+  border:1px solid #9cbdab;
+  padding:0;
+  border-radius:5px;
+  overflow:hidden;
+  box-shadow:0 2px 0 #aec8b9,0 3px 5px #183d2510;
+  background:white;
+  transition:transform .12s,box-shadow .12s;
+  touch-action:manipulation;
+}
+.fanLab .mjTile img {width:100%;height:100%;display:block;pointer-events:none}
+.fanLab .mjTile:enabled:hover {
+  transform:translateY(-2px);
+  background:white;
+  border-color:var(--ink);
+  box-shadow:0 3px 0 #518668,0 5px 6px #183d251a;
+}
+.fanLab .mjTile:enabled:active {transform:translateY(1px);box-shadow:0 0 0 2px #21835a}
+.fanLab .addTile {background:transparent;border:1px dashed #83aa96;box-shadow:none;color:#487060}
+.fanLab .addTile[aria-pressed=true] {background:#d6ecdf;color:#145b44;border-color:var(--ink)}
+.fanLab .specials {padding-top:14px;gap:22px}
+.fanLab .specials>div {font-size:14px;gap:9px;font-weight:600}
+.fanLab .chosen button {width:100%}
+.fanLab .entryModes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fanLab .entryModes button {padding:0 3px;font-size:15px;background:#e1ebe5;border:0}
+.fanLab .entryModes button:is([aria-pressed=true],:enabled:hover) {color:white;background:var(--ink)}
+.fanLab .entryModes button:disabled {opacity:1;color:#687970;background:#edf0ed}
+.fanLab .tileTray {margin:16px auto;display:grid;gap:8px;max-width:544px}
+.fanLab .tileTray .tiles {display:grid;gap:var(--gap);grid-template-columns:repeat(9,minmax(0,1fr))}
+.fanLab .tileTray .mjTile {width:100%}
+.tileTray .tiles:last-child .mjTile:first-child {grid-column:2}
+.fanLab .scoring {gap:10px;min-height:86px;margin-top:18px}
+.scoring strong {font-size:19px;color:var(--ink)}
+.points {width:100%;display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;font-size:14px;line-height:1.6}
+.points span:last-child {margin-left:auto}
+.fanLab>p {margin:16px 0}
+@media(min-width:761px) {
+  .fanLab {max-width:760px;margin:auto}
+}
+@media(max-width:700px){
+  .fanLab {--tile:36px;--gap:4px}
+  .playLab header {margin:16px 0}
+  .fanLab .rack,.fanLab .scoring {padding:10px}
+  .fanLab .rack {margin:10px 0}
+  .fanLab .chosen {grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(2,1fr);padding:7px 0 11px}
+  .fanLab .specials {padding-top:10px;gap:14px}
+  .fanLab .specials>div {font-size:13px;gap:6px}
+  .fanLab .dealInfo {font-size:14px;gap:4px}
+  .fanLab .dealInfo button {font-size:13px;padding:0 6px}
+  .fanLab .options {gap:12px;font-size:13px}
+  .fanLab .options label {gap:4px}
+  .fanLab .options select,.fanLab .options button {min-height:36px;padding:0 6px}
+  .fanLab .entryModes {gap:4px}
+  .fanLab .entryModes button {font-size:13px}
+  .fanLab .tileTray {margin:12px auto;gap:6px}
+  .points {display:grid;gap:3px}
+  .points span:last-child {margin:0}
+  .fanLab .scoring {min-height:70px;margin-top:12px}
+}
+@media(max-width:420px){
+  .fanLab {--gap:3px;--tile:32px}
+  .fanLab .specials {gap:10px}
+  .fanLab .specials>div {gap:4px;font-size:12px}
+  .fanLab .options {gap:7px}
+  .fanLab .options select {padding:0 2px}
+  .fanLab .options button {padding:0 5px}
+}
+@media(max-width:360px){
+  .fanLab .entryModes button {font-size:12px}
+  .fanLab .specials>div {display:grid;justify-items:center}
+  .fanLab .options {gap:5px;font-size:12px}
+  .fanLab .options label {gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.fanLab .mjTile{transition:none}}

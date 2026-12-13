@@ -1,60 +1,127 @@
 "use client";
-import Link from "next/link";
-import {useState} from "react";
-import {Shoupai,Util} from "@kobalab/majiang-core";
-import {ArrowCounterClockwise, Trash} from "@phosphor-icons/react";
 
-const example="m2 m3 m4 m4 m5 m6 p2 p3 p4 s2 s2 s6 s7".split(" ");
-const suits=["m","p","s","z"];
-const honors="东南西北白发中";
-const tiles=suits.map(s=>Array.from({length:s==="z"?7:9},(_,i)=>s+(i+1)));
-const nameOf=(t:string)=>t[0]==="z"?honors[+t[1]-1]:t[1]+"万筒条"[suits.indexOf(t[0])];
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { Shoupai, Util } from "@kobalab/majiang-core";
+import { ArrowCounterClockwise, Plus, Trash } from "@phosphor-icons/react";
+import { withSiteBasePath } from "../../utils/site-path";
+
+const suits = ["m", "p", "s"];
+const honors = "东南西北白发中";
+const rows = ["s", "p", "m"].map(s => Array.from({length:9}, (_,i) => s+(i+1)));
+rows.push(["z1","z2","z3","z4","z7","z6","z5"]);
+const example = { hand:"m2 m3 m4 m4 m5 m6 p2 p3 p4 s2 s2 s6 s7".split(" "), win:"", indicator:"", ura:"" };
+const empty = { hand:[] as string[], win:"", indicator:"", ura:"" };
+const modes = { hand:"暗牌", win:"和牌张", indicator:"表宝指示牌", ura:"里宝指示牌" };
+type Mode = keyof typeof modes;
+
+function nameOf(t:string) {
+  return t[0]==="z" ? honors[+t[1]-1] : t[1]+"万筒条"[suits.indexOf(t[0])];
+}
+
+function Tile({tile,label,disabled,onClick}:{
+  tile:string; label:string; disabled?:boolean; onClick:()=>void;
+}) {
+  // The scoring engine uses z1..z7 for east, south, west, north, white, green, red.
+  const file = tile[0]==="z" ? "ESWNPFC"[+tile[1]-1] : tile[1]+tile[0];
+  const title=label+nameOf(tile);
+  return <button type="button" className="mjTile" aria-label={title} title={title} disabled={disabled} onClick={onClick}>
+    <Image src={withSiteBasePath("/images/mingfan/tiles/"+file+".svg")} alt="" width={80} height={110} unoptimized loading="eager" draggable={false}/>
+  </button>;
+}
 
 export default function Mingfan(){
-  const [hand,put]=useState(example);
+  const [history,save]=useState([example]);
+  const [mode,select]=useState<Mode>("win");
   const [seat,changeSeat]=useState(1);
   const [wind,changeWind]=useState(0);
   const [ron,setRon]=useState(false);
   const [riichi,declare]=useState(false);
-  const [indicator,flip]=useState("");
-  const count=(t:string)=>hand.filter(x=>x===t).length;
-  const full=hand.length===14;
-  const last=hand[13];
-  const base=new Shoupai(hand.slice(0,13));
-  const waits=hand.length===13 && Util.xiangting(base)===0?Util.tingpai(base):[];
-  const score=full?Util.hule(ron?base:base.zimo(last),ron?last+"+":null,Util.hule_param({
-    menfeng:seat,zhuangfeng:wind,lizhi:riichi?1:0,baopai:indicator?[indicator]:[]
-  })):null;
-  const visible=hand.map((t,i)=>({t,i})).sort((a,b)=>full&&(a.i===13||b.i===13)?a.i-b.i:a.t.localeCompare(b.t));
-  const add=(t:string)=>put([...hand,t]);
-  const off=(t:string)=>count(t)+Number(t===indicator)>=4;
+  const state=history[history.length-1];
+  const {hand,win,indicator,ura}=state;
+  const full=hand.length===13 && !!win;
+  const base=new Shoupai(hand);
+  const waits=hand.length===13 && !win && Util.xiangting(base)===0 ? Util.tingpai(base) : [];
+  const score=full ? Util.hule(ron?base:base.zimo(win),ron?win+"+":null,Util.hule_param({
+    menfeng:seat,zhuangfeng:wind,lizhi:riichi?1:0,baopai:indicator?[indicator]:[],
+    fubaopai:riichi && indicator && ura?[ura]:[]
+  })) : null;
+  const visible=hand.map((t,i)=>({t,i})).sort((a,b)=>a.t.localeCompare(b.t));
+  const nextMode:Mode=hand.length===13?"win":"hand";
+  const active=mode==="ura" && (!riichi || !indicator) ? nextMode : mode;
+  function edit(next:typeof state){
+    save([...history.slice(-49),next]);
+    select(next.hand.length===13?"win":"hand");
+  }
+  function count(t:string,exclude:Mode){
+    return hand.filter(x=>x===t).length+Number(exclude!=="win" && win===t)
+      +Number(exclude!=="indicator" && indicator===t)
+      +Number(exclude!=="ura" && ura===t);
+  }
+  function choose(tile:string,target=active){
+    if(target==="hand") edit({...state,hand:[...hand,tile]});
+    else edit({...state,[target]:tile});
+  }
+  function reset(){
+    save([example]); select("win"); setRon(false); declare(false); changeSeat(1); changeWind(0);
+  }
   return <section className="fanLab">
     <header><h1>明番 · 日麻</h1><Link prefetch={false} href="/work/mingfan-mahjong/">项目介绍</Link></header>
     <div className="options">
       {[wind,seat].map((v,i)=><label key={i}>{i?"自风":"场风"}
         <select value={v} onChange={e=>(i?changeSeat:changeWind)(+e.target.value)}>{Array.from("东南西北").map((w,n)=><option key={w} value={n}>{w}</option>)}</select>
       </label>)}
-      <label>宝牌指示<select value={indicator} onChange={e=>flip(e.target.value)}><option value="">无</option>{tiles.flat().map(t=><option key={t} value={t} disabled={count(t)===4}>{nameOf(t)}</option>)}</select></label>
-      <label><input type="checkbox" checked={riichi} onChange={e=>declare(e.target.checked)}/>立直</label>
+      <label><input type="checkbox" checked={riichi} onChange={e=>{
+        declare(e.target.checked);
+        if(!e.target.checked && ura) edit({...state,ura:""});
+      }}/>立直</label>
       <div>{["自摸","荣和"].map((label,i)=><button key={i} aria-pressed={ron===!!i} onClick={()=>setRon(!!i)}>{label}</button>)}</div>
     </div>
     <div className="rack">
-      <div className="dealInfo"><strong>门清手牌 {hand.length} / 14</strong>
-        <button onClick={()=>{put(example);flip("");setRon(false);declare(false);changeSeat(1);changeWind(0)}}>示例牌</button>
-        <button disabled={!hand.length} aria-label="撤销" title="撤销" onClick={()=>put(hand.slice(0,-1))}><ArrowCounterClockwise size={20}/></button>
-        <button disabled={!hand.length} aria-label="清空" title="清空" onClick={()=>put([])}><Trash size={20}/></button>
+      <div className="dealInfo"><strong>暗牌 {hand.length} / 13</strong>
+        <button onClick={reset}>示例牌</button>
+        <button disabled={history.length===1} aria-label="撤销" title="撤销" onClick={()=>{
+          const previous=history.at(-2)!;
+          save([...history.slice(0,-2),riichi?previous:{...previous,ura:""}]);
+          select(previous.hand.length===13?"win":"hand");
+        }}><ArrowCounterClockwise size={20}/></button>
+        <button aria-label="清空" title="清空" onClick={()=>edit(empty)}><Trash size={20}/></button>
       </div>
-      <div className="tiles chosen">{visible.map(({t,i})=><button key={i} className={t[0]} aria-label={"移除"+nameOf(t)} onClick={()=>put(hand.filter((_,n)=>n!==i))}>{nameOf(t)}</button>)}</div>
-      <div className="scoring" aria-live="polite">
-        {full?score?.hupai?<>
-          <strong>{score.damanguan?score.damanguan+" 倍役满":score.fanshu+" 番 "+score.fu+" 符"} · {score.defen} 点</strong>
-          <span>{score.hupai.map(y=>y.name+" "+y.fanshu).join(" / ")}</span>
-          <span>{ron?"放铳者支付 "+score.defen:score.fenpei.map((v,i)=>v<0?honors[i]+"家付 "+(-v):"").filter(Boolean).join(" · ")}</span>
-        </>:score?"无役，不能和牌":"未组成和牌牌型":
-        waits.length?<>待牌 {waits.map(t=><button key={t} disabled={off(t)} onClick={()=>add(t)}>{nameOf(t)}</button>)}</>:hand.length===13?"尚未听牌":"还差 "+(14-hand.length)+" 张"}
+      <div className="chosen">
+        {visible.map(({t,i})=><Tile key={i} tile={t} label="移除" onClick={()=>edit({...state,hand:hand.filter((_,n)=>n!==i)})}/>)}
+        {hand.length<13 && <button className="addTile" aria-label="录入暗牌" aria-pressed={active==="hand"} onClick={()=>select("hand")}><Plus/></button>}
+      </div>
+      <div className="specials">
+        {(["win","indicator","ura"] as const).map(k=>{
+          if(k==="ura" && (!riichi || !indicator)) return null;
+          return <div key={k}><span>{modes[k]}</span>
+            {state[k]?<Tile tile={state[k]} label={"移除"+modes[k]} onClick={()=>edit({...state,[k]:"",...(k==="indicator"?{ura:""}:{})})}/>:
+             <button className="addTile" aria-label={"录入"+modes[k]} aria-pressed={active===k} onClick={()=>select(k)}><Plus/></button>}
+          </div>;
+        })}
       </div>
     </div>
-    {tiles.map((row,i)=><div className="tiles" key={i}>{row.map(t=><button className={t[0]} key={t} onClick={()=>add(t)} disabled={full||off(t)}>{nameOf(t)}</button>)}</div>)}
-    <p>第 14 张为和牌张。此版按门清、零本场、无供托试算，未计赤牌、里宝牌及特殊和牌情境。</p>
+    <div className="entryModes">
+      {(Object.keys(modes) as Mode[]).map(k=><button key={k} aria-pressed={active===k}
+        disabled={(k==="hand" && hand.length===13) || (k==="ura" && (!riichi||!indicator))}
+        onClick={()=>select(k)}>{modes[k]}</button>)}
+    </div>
+    <div className="tileTray">
+      {rows.map((row,i)=><div className="tiles" key={i}>{row.map(t=>
+        <Tile key={t} tile={t} label={modes[active]+" · "} onClick={()=>choose(t)}
+          disabled={count(t,active)>=4 || (active!=="hand" && state[active]===t)}/>
+      )}</div>)}
+    </div>
+    <div className="scoring" aria-live="polite">
+      {full?score?.hupai?<div className="points">
+        <strong>{score.damanguan?score.damanguan+" 倍役满":score.fanshu+" 番 "+score.fu+" 符"} · {score.defen} 点</strong>
+        <span>{score.hupai.map(y=>y.name.replace("裏ドラ","里宝牌").replace("ドラ","宝牌")+" "+y.fanshu).join(" / ")}</span>
+        <span>{ron?"放铳者支付 "+score.defen:score.fenpei.map((v,i)=>v<0?honors[i]+"家付 "+(-v):"").filter(Boolean).join(" · ")}</span>
+      </div>:score?"无役，不能和牌":"未组成和牌牌型":
+      waits.length?<><strong>待牌</strong>{waits.map(t=><Tile key={t} tile={t} label="待牌 · " disabled={count(t,"win")>=4} onClick={()=>choose(t,"win")}/>)}</>:
+      hand.length===13?"尚未听牌":"还差 "+(13-hand.length+Number(!win))+" 张"}
+    </div>
+    <p>门清试算 · 零本场、无供托，不计赤牌及特殊和牌情境。立直并选定表宝指示牌后可录入里宝指示牌。</p>
   </section>;
 }

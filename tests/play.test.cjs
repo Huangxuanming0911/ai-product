@@ -13,6 +13,16 @@ test("the exported Copilot has its own local scripts and styles", () => {
 });
 const { Shoupai, Util } = require("@kobalab/majiang-core");
 
+test("Mingfan exports all 34 original tiles and renders the full picker", () => {
+  const html = fs.readFileSync("out/play/mingfan/index.html", "utf8");
+  const suited = ["s","p","m"].flatMap(s => Array.from({length:9}, (_,i) => (i+1)+s));
+  for (const tile of [...suited, ..."ESWNCFP"]) {
+    const src = "/images/mingfan/tiles/" + tile + ".svg";
+    assert.ok(fs.existsSync("out"+src), src);
+    assert.ok(html.includes('src="'+src+'"'), src);
+  }
+});
+
 // The Pages runner uses Node 20, which cannot import the TypeScript module directly.
 const pokerRequire = require("node:module").createRequire(path.resolve("app/play/poker/game.ts"));
 function load(name) {
