@@ -28,6 +28,7 @@ function Seat({g,id,replay}:{g:Game;id:number;replay?:Move}){
   const active=!g.result && g.ai===ai;
   const last=g.moves.at(-1);
   const stack=replay?.stacks[id]??g.seats[id].stack;
+  const hideCards=ai && (!g.result || (g.folded && !replay));
   return <div className={"seat "+(ai?"villain":"heroSeat")+(active?" active":"")}>
     <div className="playerName">
       <span><Icon size={22} weight="duotone"/></span>
@@ -35,7 +36,7 @@ function Seat({g,id,replay}:{g:Game;id:number;replay?:Move}){
       {id===g.button && <b title="庄位 · 小盲">D</b>}
     </div>
     <div className="pocket" key={g.number}>
-      {g.hands[id].map((c,i)=><Face index={i} key={c.rank+c.suit} card={c} hidden={ai && (!g.result||g.folded||!!replay)}/>)}
+      {g.hands[id].map((c,i)=><Face index={i} key={c.rank+c.suit} card={c} hidden={hideCards}/>)}
     </div>
     <div className="wager">
       {!g.result && <>{g.seats[id].betSize>0 && <i className="chip"/>}
