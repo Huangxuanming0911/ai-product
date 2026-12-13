@@ -1,5 +1,5 @@
 .playLab {background:#f6f7f2;color:#183730;padding:0 max(16px,calc((100% - 860px)/2));font-variant-numeric:tabular-nums}
-.playLab :is(header,nav,.dealInfo,footer,.options,.moves,.tiles,.scoring,.felt div,.moves label,.options label),.playLab a,.playLab button{display:flex;align-items:center;gap:8px}
+.playLab :is(header,nav,.dealInfo,footer,.options,.tiles,.scoring,.options label),.playLab a,.playLab button{display:flex;align-items:center;gap:8px}
 .playLab :is(nav,header,.dealInfo,footer){justify-content:space-between}
 .playLab nav {height:62px;font-weight:750;border-bottom:1px solid #d4ded6}
 .playLab header{margin:24px 0}
@@ -9,13 +9,13 @@
 .playLab footer {margin:28px 0;padding:18px 0;border-top:1px solid #d4ded6;flex-wrap:wrap}
 .playLab button,.playLab select {font:inherit;cursor:pointer;justify-content:center;font-weight:650;min-height:42px;padding:0 14px;border:1px solid #c0d2c8;color:inherit;background:white;border-radius:6px}
 .playLab button:disabled{opacity:.45;cursor:default}
-.playLab button:enabled:hover,.playLab button[aria-pressed=true],.playLab .moves>button:last-child{background:#165d49;color:white}
+.playLab button:enabled:hover,.playLab button[aria-pressed=true]{background:#165d49;color:white}
 .playLab input{accent-color:#1a7558}
-.options,.moves,.scoring {flex-wrap:wrap}
+.options,.scoring {flex-wrap:wrap}
 .options {font-size:14px;justify-content:space-between}
 .options div{display:flex}
 .playLab select{padding:0 4px}
-.rack,.felt {border-radius:8px;background:#134e41;color:#fffefa;margin:15px 0;padding:16px}
+.rack {border-radius:8px;background:#134e41;color:#fffefa;margin:15px 0;padding:16px}
 .rack .dealInfo strong{margin-right:auto}
 .rack .dealInfo button,.scoring button{background:#ffffff12;padding:0 8px;border:0}
 .playLab .tiles{gap:6px;margin:10px 0;justify-content:center}
@@ -30,30 +30,17 @@
 .scoring strong{color:#ffe19f;font-size:20px}
 .scoring span:last-child{margin-left:auto}
 .fanLab>p{margin-top:24px}
-.tableLab{max-width:680px;margin:auto}
-.felt{text-align:center;display:grid;justify-items:center;gap:12px;padding:22px;background:#0e503f;box-shadow:inset 0 0 0 6px #163d33}
-.felt div:nth-last-child(2){margin-top:14px}
-.face{display:grid;place-content:center;background:#fffcf4;color:#142f29;border-radius:5px;width:60px;height:76px;font:bold 24px Georgia,serif;box-shadow:0 3px #0002}
-.face.hearts,.face.diamonds{color:#bc4531}
-.face.empty{background:#0c4739;box-shadow:inset 0 0 0 1px #ffffff34}
-.face.reverse{background:repeating-linear-gradient(45deg,#235e6c,#235e6c 3px,#367b8b 3px,#367b8b 6px);border:3px solid #ffffee}
-.turn{text-align:center;font-size:18px;font-weight:bold}
-.moves{min-height:104px;justify-content:center;margin:10px auto}
-.moves label{width:100%;font-size:14px}
-.moves label input{flex:1;min-width:55px}
-.moves>button{flex:1;min-height:48px}
-.playLab summary{cursor:pointer}
 @media(max-width:700px){
 .playLab .tiles{gap:4px}
 .playLab .tiles button{font-size:15px;writing-mode:vertical-rl;text-orientation:upright;height:46px}
 .playLab .chosen button{flex-basis:12%;writing-mode:vertical-rl}
 .playLab .chosen{min-height:100px}
 .playLab .scoring span{margin:0;width:100%}
-.playLab .moves>button{padding:0 4px;font-size:14px}
+
 .playLab .options{justify-content:flex-start;gap:10px}
 .playLab header{margin:16px 0}
-.face{width:43px;height:58px;font-size:20px}
-.rack,.felt{padding:12px}
+
+.rack{padding:12px}
 .playLab .dealInfo{font-size:14px;gap:4px}
 .playLab .dealInfo button{font-size:13px;padding:0 6px}
 }

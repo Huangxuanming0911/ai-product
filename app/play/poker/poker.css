@@ -1,0 +1,186 @@
+.playLab:has(.pokerDesk){
+  background:#101918;
+  color:#f7f4e8;
+  padding:0 max(4%,(100% - 1340px)/2);
+  --gold:#f5d38a;
+  --quiet:#acbcb5;
+  --edge:#ffffff20;
+}
+.playLab:has(.pokerDesk)>nav{display:none}
+.playLab:has(.pokerDesk)>footer{margin:16px 0 0;color:#97aca5;border-color:var(--edge);font-size:12px}
+.pokerDesk .bar{height:74px;border-bottom:1px solid var(--edge);margin:0;gap:20px;font-size:14px}
+.pokerDesk h1{display:flex;gap:9px;align-items:center;margin-right:auto;font:italic bold 28px Georgia,serif}
+.pokerDesk h1 svg,.pokerDesk .bar>a:first-child{color:var(--gold)}
+.pokerDesk button{background:#1d2b28;color:inherit;min-height:40px;border-color:#ffffff26;font-size:14px;transition:background .15s,transform .15s}
+.pokerDesk button:enabled:hover{background:#315044}
+.pokerDesk button:enabled:active{transform:translateY(2px)}
+.pokerDesk p{color:var(--quiet)}
+.pokerDesk .arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(258px,24%);gap:4%;margin:24px 0}
+.pokerDesk .pit{min-width:0}
+.statusLine,.statusLine span,.pokerDesk .logTabs,.pokerDesk .playerName,.pokerDesk .pool,.pokerDesk .sizing,.pokerDesk .preset,.pokerDesk .decisions,.pokerDesk .scrub,.pokerDesk .endActions,.pokerDesk dialog div{
+  display:flex;align-items:center;gap:12px
+}
+.statusLine,.pokerDesk dialog div{justify-content:space-between}
+.statusLine{color:#cfddd7;font-size:14px;height:24px}
+.statusLine i{width:4px;height:4px;border-radius:50%;background:#ae955f}
+.pokerDesk .stage{
+  position:relative;height:clamp(445px,58svh,610px);
+  display:grid;place-items:center;isolation:isolate;
+  --card:68px;
+}
+.rail,.cloth{position:absolute;border-radius:999px}
+.pokerDesk .rail{
+  inset:12% 0;z-index:-1;
+  background:linear-gradient(#495550,#202b27 16%,#1b2622 80%,#35443d);
+  border:1px solid #75847d;
+  box-shadow:0 10px 0 #0a110f,0 24px 32px #0007,inset 0 0 0 4px #19231e,inset 0 0 0 5px #ab955f;
+}
+.pokerDesk .cloth{
+  inset:18px;
+  background:repeating-linear-gradient(34deg,#fff0 0 2px,#fff1 3px),radial-gradient(ellipse,#23795f,#105541 65%,#073729);
+  box-shadow:inset 0 5px 28px #001911c9,0 0 0 2px #070e0a;
+}
+.pokerDesk .cloth:before,.pokerDesk .cloth:after{
+  content:"";position:absolute;inset:20px;border:1px solid #edddad44;border-radius:inherit
+}
+.pokerDesk .cloth:after{inset:-12px;border:2px dashed #dad5ad4a}
+.pokerDesk .seat{
+  position:absolute;display:flex;gap:10px;align-items:center;justify-content:center;
+  left:50%;transform:translateX(-50%);width:100%;height:24%
+}
+.pokerDesk .villain{top:0;--card:48px}
+.pokerDesk .heroSeat{bottom:0;--card:72px}
+.pokerDesk .playerName{
+  position:absolute;right:calc(50% + 95px);padding:10px 16px 10px 10px;
+  background:#14231f;border:1px solid #476259;box-shadow:0 6px 12px #00181455;
+  border-radius:38px;min-width:152px;gap:10px;font-size:14px
+}
+.pokerDesk .active .playerName{border-color:#f5ce75;box-shadow:0 0 0 3px #e7c07826}
+.playerName>span{width:42px;height:42px;border-radius:50%;background:#25473e;color:#a1f8cf;display:grid;place-items:center}
+.villain .playerName>span{color:var(--gold);background:#4a402b}
+.playerName strong{display:block;color:var(--gold);font-size:17px}
+.playerName b{position:absolute;right:-10px;border-radius:50%;background:#f8f5e7;color:#1b2621;font:bold 14px/24px Arial;width:24px;text-align:center;box-shadow:0 1px 3px #0006}
+.wager,.made{position:absolute;left:calc(50% + 95px);display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;text-shadow:0 1px 3px #021f16}
+.wager:not(:empty){background:#091e19c9;padding:6px 12px;border-radius:20px}
+.made{bottom:3%;font-size:13px;color:#d7e9d7}
+.boardZone{display:grid;justify-items:center;gap:13px}
+.pokerDesk .pool{font-size:15px;color:#e6f5e8;font-weight:600;animation:pot .32s ease-out}
+.pool b{color:#ffedb4;font-size:22px}
+.chip{
+  width:21px;height:21px;display:inline-block;border-radius:50%;border:3px dashed #fff3cd;background:#c34e37;
+  box-shadow:inset 0 0 0 1px #7a3221,inset 0 0 0 2px #f4b188,0 2px #7c2419,0 4px #e0b361,0 6px #805124;
+  transform:scaleY(.78) rotate(-18deg)
+}
+.pokerDesk .hint{font-size:15px;line-height:24px;min-height:24px;font-weight:600;text-align:center}
+.community,.pocket{display:flex;gap:9px}
+.playingCard{
+  width:var(--card);height:calc(var(--card)*1.38);position:relative;display:grid;place-items:center;
+  background:linear-gradient(130deg,#fff 15%,#fbf6e9);color:#192c35;
+  box-shadow:0 2px 0 #d1cbb6,0 5px 8px #00211666;border-radius:7px;
+  font:bold calc(var(--card)*.32)/1 Georgia,serif;animation:drawCard .32s both
+}
+.playingCard i{font:normal calc(var(--card)*.58)/1 Georgia,serif}
+.playingCard b{position:absolute;left:8%;top:4%}
+.playingCard b:last-child{right:8%;bottom:4%;left:auto;top:auto;transform:rotate(180deg)}
+.playingCard.hearts,.playingCard.diamonds{color:#ce3836}
+.playingCard.placeholder{background:#003c2b4a;color:#acd8b46b;border:1px solid #cfebc84a;box-shadow:inset 0 2px 4px #00251b36;animation:none}
+.playingCard.reverse{
+  color:#ffe5a7;font-size:28px;
+  background:repeating-linear-gradient(45deg,#0000 0 5px,#e9d69347 5px 6px),repeating-linear-gradient(-45deg,#0000 0 5px,#e9d69345 5px 6px),#21453c;
+  border:3px solid #faf4da;box-shadow:inset 0 0 0 3px #21453c,inset 0 0 0 4px #e2bf6c,0 3px 8px #0005
+}
+.pocket .playingCard:first-child{rotate:-7deg;margin-right:-12px}
+.pocket .playingCard:last-child{rotate:7deg}
+.pokerDesk .console{max-width:740px;margin:18px auto 0;min-height:114px;position:relative}
+.pokerDesk .sizing{margin-bottom:12px}
+.pokerDesk .preset{gap:6px}
+.preset button{padding:0 12px;min-width:58px;font-size:13px}
+.preset button[aria-pressed=true]{color:var(--gold);background:#354539;border-color:var(--gold)}
+.sizing input[type=range]{flex:1;min-width:50px;accent-color:#ebc774;cursor:pointer}
+.sizing input[type=number]{background:#0a1211;border:1px solid #588276;border-radius:6px;color:#fff;min-width:0;width:90px;font-weight:600;text-align:center;height:40px;font-size:16px}
+.pokerDesk .decisions button,.pokerDesk .endActions button{flex:1;height:54px;font-size:17px}
+.pokerDesk .decisions .fold{color:#ffab9d;background:#382726;border-color:#74423e}
+.pokerDesk .decisions .fold:hover{background:#693931}
+.pokerDesk .gold{background:#efcd85;color:#221e13;border-color:#f1d997;box-shadow:inset 0 -3px #b28c48}
+.pokerDesk .gold:enabled:hover{background:#ffe1a0;color:#211c11}
+.handEnd{min-height:112px;display:grid;align-content:center;text-align:center}
+.handEnd p{margin:10px 0 0}
+.scrub,.endActions{justify-content:center}
+.tracker{min-width:0;border-left:1px solid var(--edge);padding-left:8%;font-size:14px}
+.logTabs{border-bottom:1px solid var(--edge);justify-content:space-between}
+.pokerDesk .logTabs button{min-height:46px;flex:1;border:none;background:transparent;border-radius:0;color:var(--quiet);padding:0;gap:6px;white-space:nowrap}
+.pokerDesk .logTabs button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.tracker h3{font-size:13px;font-weight:600;color:#9db5aa;margin:20px 0 9px}
+.events{max-height:clamp(478px,64svh,690px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5345 transparent}
+.events>div:not(.logEvent),.pokerDesk .logEvent button,.metrics div{
+  display:flex;align-items:center;justify-content:space-between;padding:0 6px;height:36px;color:#e2ece5
+}
+.pokerDesk .logEvent button{width:100%;background:transparent;min-height:36px;opacity:1;border:0;font-weight:400}
+.pokerDesk .logEvent button[aria-pressed=true]{background:#36483f;color:var(--gold)}
+.tracker strong{font-weight:550;color:#f1d7a1}
+.pokerDesk .live{color:#91dfb4;border-top:1px solid var(--edge);margin:16px 0;padding:16px 6px}
+.metrics div{border-bottom:1px solid var(--edge);height:54px}
+.metrics p{margin:22px 0}
+.pokerDesk dialog{width:min(360px,92%);background:#192b25;border:1px solid #577167;color:white;border-radius:8px;padding:22px}
+.pokerDesk dialog::backdrop{background:#050b0ac4}
+.pokerDesk dialog h2{margin:0;font-size:20px}
+.pokerDesk dialog>button{width:100%;margin-top:12px;height:46px}
+@keyframes drawCard{from{transform:translateY(-14px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pot{from{transform:translateY(6px) scale(.9)}}
+@media(max-width:1060px){
+ .pokerDesk .stage{--card:57px}
+ .pokerDesk .heroSeat{--card:64px}
+ .pokerDesk .arena{gap:2.5%;grid-template-columns:minmax(0,1fr) 234px}
+ .preset button{min-width:48px;padding:0 7px}
+}
+@media(max-width:930px){
+ .pokerDesk .arena{display:block;margin:14px 0}
+ .tracker{border:none;border-top:1px solid var(--edge);margin-top:18px;padding:6px 0}
+ .events{max-height:300px}
+ .logTabs{justify-content:start}
+ .pokerDesk .logTabs button{max-width:150px}
+}
+@media(max-width:620px){
+ .pokerDesk .bar{height:58px;gap:12px;font-size:12px}
+ .pokerDesk h1{font-size:21px;gap:4px}
+ .pokerDesk .bar button{font-size:12px;padding:0 9px;min-height:35px}
+ .pokerDesk .bar a{gap:3px}
+ .statusLine{font-size:12px}
+ .statusLine span{gap:8px}
+ .pokerDesk .stage{height:clamp(375px,51svh,480px);--card:clamp(40px,12.8vw,60px)}
+ .pokerDesk .rail{inset:9% 0;border-radius:110px}
+ .pokerDesk .cloth{inset:10px;border-radius:100px}
+ .pokerDesk .cloth:after{inset:-7px;border-width:1px}
+ .pokerDesk .cloth:before{inset:10px}
+ .pokerDesk .seat{height:23%}
+ .pokerDesk .heroSeat{--card:52px}
+ .pokerDesk .villain{--card:39px}
+ .pokerDesk .playerName{right:calc(50% + 65px);font-size:12px;padding:6px 9px;border-radius:8px;min-width:72px;display:block}
+ .pokerDesk .playerName>span{display:none}
+ .playerName strong{font-size:15px}
+ .playerName b{right:-7px;top:-6px;font-size:11px;width:18px;line-height:18px}
+ .wager,.made{left:calc(50% + 65px);font-size:12px;gap:4px}
+ .wager:not(:empty){padding:5px 8px}
+ .wager .chip{display:none}
+ .made{bottom:1%}
+ .community{gap:5px}
+ .boardZone{gap:8px}
+ .pokerDesk .hint{font-size:13px}
+ .pokerDesk .console{margin:10px 0 0;min-height:142px}
+ .pokerDesk .sizing{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+ .pokerDesk .preset{width:100%}
+ .pokerDesk .preset button{flex:1;min-height:36px}
+ .pokerDesk .decisions,.pokerDesk .scrub{gap:6px}
+ .pokerDesk .decisions button{font-size:15px;min-height:49px;padding:0 4px}
+ .pokerDesk .scrub button{padding:0 10px}
+ .handEnd{min-height:148px}
+}
+@media(max-width:365px){
+ .pokerDesk .bar a:nth-of-type(2) svg,.pokerDesk .bar button svg{display:none}
+ .pokerDesk .bar{gap:7px;white-space:nowrap}
+ .pokerDesk h1{font-size:18px}
+ .pokerDesk .bar button{padding:0 6px}
+ .pokerDesk .decisions button{font-size:13px}
+ .community{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.pokerDesk *{animation:none!important;transition:none!important}}

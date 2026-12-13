@@ -1041,7 +1041,7 @@ function PokerCase({
               <ArrowRight size={18} weight="bold" />
             </a>
           </div>
-          <p className="pokerIntro">在线版采用浏览器端双人引擎和胜率抽样策略。下文介绍 Python 原版的对手建模与训练。</p>
+          <p className="pokerIntro">网页版移植了 Python 原版的双人策略与训练参数。结算后可以逐步复盘，查看 AI 当时估算的胜率和行动理由。</p>
         </div>
         <div className="pokerTableVisual" aria-label="德州扑克 AI 对战示意">
           <div className="pokerOpponent">AI stack 4820</div>

@@ -1,89 +1,82 @@
 import { Table } from "poker-ts";
-import type { Action, Card } from "poker-ts/dist/facade/poker";
-import Hand from "poker-ts/dist/lib/hand";
-import PlayingCard from "poker-ts/dist/lib/card";
+import type { Action } from "poker-ts/dist/facade/poker";
+import { evaluateCardCodes } from "phe";
+import { code, decide, describe, emptyStats, observe, type Level, type Move } from "./strategy";
 
-const ranks = "23456789TJQKA";
-const suits = ["clubs","diamonds","hearts","spades"];
-const ranking = ["高牌","一对","两对","三条","顺子","同花","葫芦","四条","同花顺","皇家同花顺"];
-const streets = {preflop:"翻牌前",flop:"翻牌",turn:"转牌",river:"河牌"};
+export const streets = ["翻牌前","","","翻牌","转牌","河牌"];
 export const names = {fold:"弃牌",check:"过牌",call:"跟注",bet:"下注",raise:"加注"};
-type Game = InstanceType<typeof Table>;
+export const formatMove=(m:Move)=>names[m.action]+(m.amount?(m.action==="call"?" ":"至 ")+m.amount:"");
 
-// The opponent samples unknown cards without receiving the player's hand.
-function equity(known: Card[]) {
-  const cards = known.map(c=>new PlayingCard(ranks.indexOf(c.rank),suits.indexOf(c.suit)));
-  const deck = Array.from({length:52},(_,i)=>new PlayingCard(i%13,Math.floor(i/13)))
-    .filter(c=>!cards.some(k=>k.rank===c.rank && k.suit===c.suit));
-  let won = 0;
-  const samples = 240;
-  for(let i=0;i<samples;i++){
-    for(let j=0;j<9-cards.length;j++){
-      const k=j+Math.floor(Math.random()*(deck.length-j));
-      [deck[j],deck[k]]=[deck[k],deck[j]];
+export function deal(level:Level="advanced", number=1, stats=emptyStats, starting=[1000,1000]){
+  const table = new Table({smallBlind:5,bigBlind:10},2);
+  const button=(number-1)%2;
+  starting.forEach((stack,i)=>table.sitDown(i,stack));
+  table.startHand(button);
+  const hands=table.holeCards().slice(0,2).map(h=>h!);
+  const moves:Move[]=[];
+
+  function advance(){
+    while(!table.areBettingRoundsCompleted()){
+      if(!table.isBettingRoundInProgress()){
+        table.endBettingRound();
+        continue;
+      }
+      // A blind can already be all-in. Nobody can bet into an empty side pot.
+      if(table.seats().some(s=>s?.stack===0) && table.legalActions().actions.includes("check")){
+        table.actionTaken("check");
+        continue;
+      }
+      break;
     }
-    const board = [...cards.slice(2), ...deck.slice(2,9-cards.length)];
-    const diff = Hand.compare(Hand.of([...cards.slice(0,2),...board]), Hand.of([...deck.slice(0,2),...board]));
-    won += diff<0 ? 1 : diff===0 ? 0.5 : 0;
-  }
-  return won/samples;
-}
-
-export function deal(previous?: Game, number=1) {
-  const table = previous ?? new Table({smallBlind:5,bigBlind:10},2);
-  if(!previous){
-    table.sitDown(0,1000);
-    table.sitDown(1,1000);
-  }
-  table.startHand((number-1)%2);
-  const hands = table.holeCards().slice(0,2).map(h=>h!);
-  const before = table.seats()[0]!.totalChips;
-  const log:string[]=[];
-  let folded=false;
-
-  function act(action:Action, size?:number) {
-    const actor=table.playerToAct();
-    const street=streets[table.roundOfBetting()];
-    table.actionTaken(action,size);
-    folded = action==="fold";
-    log.push(street+" · "+(actor?"AI ":"你 ")+names[action]+(size?"至 "+size:""));
-    return advance();
-  }
-
-  function advance() {
-    while(!table.isBettingRoundInProgress() && !table.areBettingRoundsCompleted()) table.endBettingRound();
     const board=table.communityCards();
     const done=table.areBettingRoundsCompleted();
-    const pot=table.pots().reduce((a,b)=>a+b.size,0)+table.seats().reduce((a,b)=>a+(b?.betSize??0),0);
+    const folded=moves.at(-1)?.action==="fold";
+    const seats=table.seats().map(s=>s!);
+    const actor=done?0:table.playerToAct();
+    const self=seats[actor], other=seats[1-actor];
+    const cost=Math.min(self.stack,Math.max(0,other.betSize-self.betSize));
+    const highest=Math.max(self.betSize,other.betSize);
+    const effective=Math.min(self.totalChips,other.totalChips);
+    let pot=table.pots().reduce((a,b)=>a+b.size,0)+seats[0].betSize+seats[1].betSize;
     let result="";
     if(done){
-      table.showdown();
-      // poker-ts removes a busted player from the table at showdown.
-      const delta=(table.seats()[0]?.stack??0)-before;
-      const win=table.winners()[0]?.[0];
-      result=(delta===0?"平分底池":delta>0?"你赢了 +"+delta:"AI 获胜 "+delta)
-        +(!folded && win?" · "+ranking[win[1].ranking]:"");
+      // Heads-up has just one contested pot. Return unmatched chips and use
+      // the same evaluator as the AI (including two trips and quads kickers).
+      const stake=Math.min(...seats.map((s,i)=>starting[i]-s.stack));
+      const values=folded?[]:hands.map(h=>evaluateCardCodes([...h,...board].map(code)));
+      const winner=folded?1-moves.at(-1)!.actor:values[0]===values[1]?-1:values[0]<values[1]?0:1;
+      const delta=winner<0?0:winner===0?stake:-stake;
+      pot=stake*2;
+      seats.forEach((s,i)=>{s.stack=s.totalChips=starting[i]+(i===0?delta:-delta);s.betSize=0});
+      const outcome=delta===0?"平分底池":delta>0?"你赢了 +"+delta:"AI 获胜 · 你 −"+stake;
+      result=outcome+" · "+(folded?(winner?"你弃牌":"AI 弃牌"):describe([...hands[Math.max(0,winner)],...board]));
     }
-    const seats=table.seats().map(s=>s??{stack:0,totalChips:0,betSize:0});
     const legal=done?{actions:[] as Action[],chipRange:undefined}:table.legalActions();
-    const actor=done?0:table.playerToAct();
-    if(!done && seats[1-actor].stack===0){
+    if(!done && (other.stack===0 || !legal.actions.some(a=>a==="bet"||a==="raise"))){
       legal.actions=legal.actions.filter(a=>a!=="raise" && a!=="bet");
       legal.chipRange=undefined;
     }
-    const cost=Math.min(seats[actor].stack,Math.max(0,seats[1-actor].betSize-seats[actor].betSize));
-    const next=()=>seats.some(s=>s.stack<10)?deal():deal(table,number+1);
-    const bot=()=>{
-      const chance=equity([...hands[1],...board]);
-      const range=legal.chipRange;
-      if(range && chance>0.59 && Math.random()<chance && range.min<=Math.max(30,pot*2)){
-        return act(legal.actions.includes("raise")?"raise":"bet",Math.min(range.max,Math.max(range.min,Math.round(pot*0.7))));
-      }
-      if(legal.actions.includes("check")) return act("check");
-      return act(chance+0.04>=cost/(pot+cost)?"call":"fold");
+    const record=[...moves];
+    const updated=done?observe(stats,record):stats;
+    const next=()=>seats.some(s=>s.stack<10)?deal(level,1,updated):deal(level,number+1,updated,seats.map(s=>s.stack));
+    const act=(action:Action,size?:number,decision?:ReturnType<typeof decide>)=>{
+      if(done || moves.length!==record.length) throw new Error("此操作已过期");
+      const amount=size??(action==="call"?cost:0);
+      table.actionTaken(action,size);
+      moves.push({actor,action,amount,ratio:Math.max(0,(size??0)-highest)/(pot+cost),
+        boardSize:board.length,pot,stacks:seats.map(s=>s.stack),equity:decision?.equity,odds:decision?.odds,
+        reason:decision?.reason,samples:decision?.samples});
+      return advance();
     };
-    return {seats, board, pot, number, result, hands, log:[...log], folded, cost, legal, act, bot, next,
-      ai:actor===1, street:done?"结算":streets[table.roundOfBetting()]};
+    const bot=()=>{
+      if(done || actor!==1) throw new Error("尚未轮到 AI");
+      const decision=decide({hand:hands[1],board,moves:record,stats,button:button===1,
+        level,pot:pot-Math.max(0,other.betSize-self.totalChips),cost,highest,
+        current:self.betSize,effective,range:legal.chipRange});
+      return act(decision.action,decision.size,decision);
+    };
+    return {level,stats:updated,button,highest,seats,board,pot,number,result,hands,
+      moves:record,folded,cost,legal,act,bot,next,ai:actor===1,street:done?"结算":streets[board.length]};
   }
   return advance();
 }

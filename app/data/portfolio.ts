@@ -245,7 +245,7 @@ export const works: Work[] = [
       "AI 策略：advanced_ai.py 根据胜率、位置、SPR、pot odds 和 fold equity 选择 fold / call / raise / all-in",
       "训练流程：train.py 使用 CMA-ES 和 self-play opponent pool 训练参数",
       "Web 入口：server.py 用 Flask session 包装同步游戏引擎，static/ 提供中英文牌桌界面",
-      "网页体验版支持虚拟筹码对战，AI 根据公开牌和自身手牌抽样估算胜率。"
+      "网页体验版支持虚拟筹码对战、对手画像和逐步复盘，河牌按对手范围枚举剩余手牌。"
     ],
     nextStep:
       "继续补充典型牌局复盘和训练曲线，把 AI 在关键行动点的判断过程讲得更直观。",
@@ -264,7 +264,7 @@ export const works: Work[] = [
     quickStart: [
       "进入人机对战，双方各有 1,000 枚虚拟筹码。",
       "选择跟注或过牌，也可以拖动滑杆设定加注目标，再确认加注。",
-      "展开本手记录查看行动顺序，结算后可继续下一手。"
+      "结算后打开本手复盘，逐步查看 AI 当时的估算与选择。"
     ]
   },
   {
