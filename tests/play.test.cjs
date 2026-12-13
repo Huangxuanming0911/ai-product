@@ -2,6 +2,15 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
+const path = require("node:path");
+
+test("the exported Copilot has its own local scripts and styles", () => {
+  const dir = "out/play/copilot";
+  const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)];
+  assert.ok(assets.length >= 2);
+  for (const [, file] of assets) assert.ok(fs.existsSync(path.join(dir, file)));
+});
 const { Shoupai, Util } = require("@kobalab/majiang-core");
 
 // The Pages runner uses Node 20, which cannot import the TypeScript module directly.

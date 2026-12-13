@@ -73,7 +73,7 @@ export const works: Work[] = [
     ],
     stack: ["Next.js", "Coze Workflow", "Content AI", "Prompt Design", "Evidence Chain"],
     evidence: [
-      "在线 MVP：https://ai-real-seeding-director.vercel.app",
+      "在线 MVP：https://www.hxm-lab.cn/play/copilot/",
       "一页项目报告 PDF",
       "护眼学习台灯验证案例",
       "广告感诊断、证据链、优化稿、分镜建议与发布前评分"
@@ -83,7 +83,7 @@ export const works: Work[] = [
     links: [
       {
         label: "在线体验",
-        href: "https://ai-real-seeding-director.vercel.app",
+        href: "/play/copilot/",
         kind: "demo"
       }
     ],

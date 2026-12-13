@@ -8,7 +8,7 @@ import "./studio.css";
 const projects = [
   { title: "明番算番", url: "/play/mingfan/", Icon: DiceFive },
   { title: "德扑单挑", url: "/play/poker/", Icon: Spade },
-  { title: "种草 Copilot", url: "/work/seeding-copilot/", Icon: Desktop }
+  { title: "种草 Copilot", url: "/play/copilot/", Icon: Desktop }
 ];
 
 export function Studio({name, english, resume}: {name:string; english:string; resume:string}) {
@@ -41,7 +41,7 @@ export function Studio({name, english, resume}: {name:string; english:string; re
       </div>
       <div className={"atelier"+(ready?" loaded":fallback?" fallback":"")} ref={frame}>
         <canvas aria-label="黄炫铭的三维工作室"/>
-        {projects.map(({title,url})=><Link className="pin" prefetch={false} key={url} href={url}>{title}<ArrowUpRight weight="bold"/></Link>)}
+        {projects.map(({title,url})=><a className="pin" key={url} href={url}>{title}<ArrowUpRight weight="bold"/></a>)}
         {ready && <div className="turnRoom">
           {[-1,1].map(dir=>{
             const Icon=dir<0?ArrowCounterClockwise:ArrowClockwise;
@@ -51,7 +51,7 @@ export function Studio({name, english, resume}: {name:string; english:string; re
         </div>}
       </div>
       <div className="shortcuts">
-        {projects.map(({title,url,Icon})=><Link prefetch={false} href={url} key={url}><Icon weight="duotone" size={22}/>{title}<ArrowUpRight size={16}/></Link>)}
+        {projects.map(({title,url,Icon})=><a href={url} key={url}><Icon weight="duotone" size={22}/>{title}<ArrowUpRight size={16}/></a>)}
       </div>
     </div>
     <a className="workJump" href="#work">全部作品 <ArrowDown weight="bold"/></a>

@@ -238,7 +238,7 @@ function SeedingCopilotCase({
           <div className="seedingActions">
             <a
               className="seedingButton primary"
-              href="https://ai-real-seeding-director.vercel.app"
+              href="/play/copilot/"
               rel="noreferrer"
               target="_blank"
             >
